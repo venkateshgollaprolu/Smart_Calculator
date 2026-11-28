@@ -10,6 +10,11 @@
 let currentExpression = "";
 let lastResult = null;
 let justCalculated = false;
+/* CALCULATION HISTORY STATE */
+let calculationHistory = [];
+
+const HISTORY_STORAGE_KEY = "smartCalculatorHistory";
+const MAX_HISTORY_ITEMS = 20;
 
 
 /* 2. GET HTML ELEMENTS */
@@ -19,6 +24,8 @@ const expressionDisplay = document.getElementById("expression");
 const resultDisplay = document.getElementById("result");
 
 const calculatorButtons = document.getElementById("calculatorButtons");
+const historyList = document.getElementById("historyList");
+const clearHistoryButton = document.getElementById("clearHistory");
 
 
 /* 3. DISPLAY MANAGEMENT */
@@ -67,6 +74,123 @@ function formatResult(number) {
     // Avoid displaying negative zero
     return String(Object.is(rounded, -0) ? 0 : rounded);
 }
+
+/* CALCULATION HISTORY MANAGEMENT */
+
+// 1. Load history from Local Storage
+function loadHistory() {
+    try {
+        const savedHistory = localStorage.getItem(HISTORY_STORAGE_KEY);
+
+        if (savedHistory) {
+            const parsedHistory = JSON.parse(savedHistory);
+
+            if (Array.isArray(parsedHistory)) {
+                calculationHistory = parsedHistory
+                    .filter(item =>
+                        item &&
+                        typeof item.expression === "string" &&
+                        typeof item.result === "string"
+                    )
+                    .slice(0, MAX_HISTORY_ITEMS);
+            }
+        }
+    } catch (error) {
+        console.error("Unable to load history:", error);
+        calculationHistory = [];
+    }
+
+    renderHistory();
+}
+
+
+// 2. Save history to Local Storage
+function saveHistory() {
+    try {
+        localStorage.setItem(
+            HISTORY_STORAGE_KEY,
+            JSON.stringify(calculationHistory)
+        );
+    } catch (error) {
+        console.error("Unable to save history:", error);
+    }
+}
+
+
+// 3. Add a calculation to history
+function addHistoryEntry(expression, result) {
+    const historyItem = {
+        expression: expression,
+        result: result,
+        timestamp: Date.now()
+    };
+
+    calculationHistory.unshift(historyItem);
+
+    // Retain only the latest 20 calculations
+    calculationHistory = calculationHistory.slice(0, MAX_HISTORY_ITEMS);
+
+    saveHistory();
+    renderHistory();
+}
+
+
+// 4. Display calculation history
+function renderHistory() {
+    historyList.replaceChildren();
+
+    if (calculationHistory.length === 0) {
+        const emptyState = document.createElement("div");
+        emptyState.className = "empty-history";
+
+        const message = document.createElement("p");
+        message.textContent = "No calculations yet.";
+
+        const description = document.createElement("span");
+        description.textContent =
+            "Your calculation history will appear here.";
+
+        emptyState.append(message, description);
+        historyList.appendChild(emptyState);
+
+        return;
+    }
+
+    calculationHistory.forEach(item => {
+        const historyItem = document.createElement("div");
+        historyItem.className = "history-item";
+
+        const expression = document.createElement("div");
+        expression.className = "history-expression";
+        expression.textContent = item.expression
+            .replace(/\*/g, "×")
+            .replace(/\//g, "÷");
+
+        const result = document.createElement("div");
+        result.className = "history-result";
+        result.textContent = "= " + item.result;
+
+        historyItem.append(expression, result);
+        historyList.appendChild(historyItem);
+    });
+}
+
+
+// 5. Clear all calculation history
+function clearCalculationHistory() {
+    calculationHistory = [];
+
+    saveHistory();
+    renderHistory();
+}
+
+
+// 6. Connect the Clear button
+clearHistoryButton.addEventListener(
+    "click",
+    clearCalculationHistory
+);
+
 
 
 /* 5. SAFE MATHEMATICAL EXPRESSION PARSER */
@@ -437,6 +561,10 @@ function calculate() {
         lastResult = result;
 
         justCalculated = true;
+       addHistoryEntry(
+    originalExpression,
+    formatResult(result)
+);
 
         resultDisplay.textContent = formatResult(result);
 
@@ -578,7 +706,8 @@ document.addEventListener("keydown", function(event) {
 
         currentExpression += key;
 
-        updateDisplay();
+        loadHistory();
+updateDisplay();
        
 /* =========================================
    13. FULL KEYBOARD SUPPORT
