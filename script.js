@@ -546,6 +546,7 @@ function toggleSign() {
 }
 
 
+
 /* 10. CALCULATE */
 function calculate() {
     if (currentExpression === "") return;
@@ -586,6 +587,7 @@ function calculate() {
         justCalculated = false;
     }
 }
+
 /* 11. BUTTON CLICK HANDLING */
 
 calculatorButtons.addEventListener("click", function(event) {
