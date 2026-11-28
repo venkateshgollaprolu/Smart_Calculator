@@ -12,6 +12,9 @@ let lastResult = null;
 let justCalculated = false;
 /* CALCULATION HISTORY STATE */
 let calculationHistory = [];
+/* THEME PREFERENCES */
+const THEME_STORAGE_KEY = "smartCalculatorTheme";
+let currentTheme = "dark";
 
 const HISTORY_STORAGE_KEY = "smartCalculatorHistory";
 const MAX_HISTORY_ITEMS = 20;
@@ -26,6 +29,7 @@ const resultDisplay = document.getElementById("result");
 const calculatorButtons = document.getElementById("calculatorButtons");
 const historyList = document.getElementById("historyList");
 const clearHistoryButton = document.getElementById("clearHistory");
+const themeToggle = document.getElementById("themeToggle");
 
 
 /* 3. DISPLAY MANAGEMENT */
@@ -102,6 +106,61 @@ function loadHistory() {
 
     renderHistory();
 }
+
+/* THEME MANAGEMENT */
+
+// 1. Apply the selected theme
+function applyTheme(theme) {
+    currentTheme = theme;
+
+    document.body.setAttribute("data-theme", theme);
+}
+
+
+// 2. Save the selected theme
+function saveTheme() {
+    try {
+        localStorage.setItem(
+            THEME_STORAGE_KEY,
+            currentTheme
+        );
+    } catch (error) {
+        console.error("Unable to save theme:", error);
+    }
+}
+
+
+// 3. Switch between dark and light themes
+function toggleTheme() {
+    const newTheme =
+        currentTheme === "dark" ? "light" : "dark";
+
+    applyTheme(newTheme);
+    saveTheme();
+}
+
+
+// 4. Load the previously selected theme
+function loadTheme() {
+    try {
+        const savedTheme =
+            localStorage.getItem(THEME_STORAGE_KEY);
+
+        if (savedTheme === "light" || savedTheme === "dark") {
+            applyTheme(savedTheme);
+        } else {
+            applyTheme("dark");
+        }
+    } catch (error) {
+        console.error("Unable to load theme:", error);
+        applyTheme("dark");
+    }
+}
+
+
+// 5. Connect the theme button
+themeToggle.addEventListener("click", toggleTheme);
+
 
 
 // 2. Save history to Local Storage
@@ -635,8 +694,9 @@ calculatorButtons.addEventListener("click", function(event) {
 });
 
 
-/* 12. INITIALIZE CALCULATOR */
-
+/* INITIALIZE APPLICATION */
+loadTheme();
+loadHistory();
 updateDisplay();
 
 /* =========================================
