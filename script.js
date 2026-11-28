@@ -579,6 +579,120 @@ document.addEventListener("keydown", function(event) {
         currentExpression += key;
 
         updateDisplay();
+       
+/* =========================================
+   13. FULL KEYBOARD SUPPORT
+   ========================================= */
+
+document.addEventListener("keydown", function(event) {
+
+    // Do not intercept keyboard input inside form fields
+    if (
+        event.target.matches("input, textarea, select") ||
+        event.target.isContentEditable
+    ) {
+        return;
+    }
+
+    const key = event.key;
+
+
+    // NUMBER KEYS
+    if (/^[0-9]$/.test(key)) {
+
+        appendValue(key);
+
+        event.preventDefault();
+
+        return;
+    }
+
+
+    // ARITHMETIC OPERATORS
+    if (["+", "-", "*", "/", "%"].includes(key)) {
+
+        appendValue(key);
+
+        event.preventDefault();
+
+        return;
+    }
+
+
+    // MULTIPLICATION SHORTCUT
+    if (key.toLowerCase() === "x") {
+
+        appendValue("*");
+
+        event.preventDefault();
+
+        return;
+    }
+
+
+    // DECIMAL POINT
+    if (key === ".") {
+
+        appendValue(".");
+
+        event.preventDefault();
+
+        return;
+    }
+
+
+    // PARENTHESES
+    if (key === "(" || key === ")") {
+
+        if (justCalculated) {
+            currentExpression = "";
+            justCalculated = false;
+        }
+
+        currentExpression += key;
+
+        updateDisplay();
+
+        event.preventDefault();
+
+        return;
+    }
+
+
+    // CALCULATE USING ENTER OR =
+    if (key === "Enter" || key === "=") {
+
+        calculate();
+
+        event.preventDefault();
+
+        return;
+    }
+
+
+    // DELETE LAST ENTRY
+    if (key === "Backspace") {
+
+        clearEntry();
+
+        event.preventDefault();
+
+        return;
+    }
+
+
+    // CLEAR EVERYTHING
+    if (key === "Escape") {
+
+        clearAll();
+
+        event.preventDefault();
+
+        return;
+    }
+
+});
+
 
         event.preventDefault();
 
