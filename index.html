@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="A modern smart calculator featuring arithmetic operations, keyboard support, calculation history and dark mode.">
+
+    <title>Smart Calculator | Modern Calculation Experience</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="main-container">
+
+        <!-- HEADER -->
+        <header class="header">
+
+            <div class="logo">
+                <h1>SMART CALCULATOR</h1>
+                <p>Modern calculation experience</p>
+            </div>
+
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle colour theme">
+                ☀ / ☾
+            </button>
+
+        </header>
+
+
+        <!-- MAIN DASHBOARD -->
+        <main class="dashboard">
+
+            <!-- CALCULATOR PANEL -->
+            <section class="calculator">
+
+                <h2 class="section-title">CALCULATOR</h2>
+
+                <!-- DISPLAY -->
+                <div class="display" aria-live="polite">
+
+                    <div class="expression" id="expression">
+                    </div>
+
+                    <div class="result" id="result">
+                        0
+                    </div>
+
+                </div>
+
+
+                <!-- CALCULATOR BUTTONS -->
+                <div class="buttons" id="calculatorButtons">
+
+                    <!-- Row 1 -->
+                    <button class="utility" data-action="clear">AC</button>
+                    <button class="utility" data-action="clear-entry">CE</button>
+                    <button class="operator" data-value="%">%</button>
+                    <button class="operator" data-value="/">÷</button>
+
+                    <!-- Row 2 -->
+                    <button data-value="7">7</button>
+                    <button data-value="8">8</button>
+                    <button data-value="9">9</button>
+                    <button class="operator" data-value="*">×</button>
+
+                    <!-- Row 3 -->
+                    <button data-value="4">4</button>
+                    <button data-value="5">5</button>
+                    <button data-value="6">6</button>
+                    <button class="operator" data-value="-">−</button>
+
+                    <!-- Row 4 -->
+                    <button data-value="1">1</button>
+                    <button data-value="2">2</button>
+                    <button data-value="3">3</button>
+                    <button class="operator" data-value="+">+</button>
+
+                    <!-- Row 5 -->
+                    <button class="utility" data-action="toggle-sign">±</button>
+                    <button data-value="0">0</button>
+                    <button data-value=".">.</button>
+                    <button class="equals" data-action="calculate">=</button>
+
+                </div>
+
+            </section>
+
+
+            <!-- HISTORY PANEL -->
+            <aside class="history">
+
+                <div class="history-header">
+
+                    <h2 class="section-title">
+                        HISTORY
+                    </h2>
+
+                    <button class="clear-history" id="clearHistory">
+                        Clear
+                    </button>
+
+                </div>
+
+
+                <!-- HISTORY ITEMS -->
+                <div class="history-list" id="historyList">
+
+                    <div class="empty-history">
+                        <p>No calculations yet.</p>
+                        <span>Your calculation history will appear here.</span>
+                    </div>
+
+                </div>
+
+            </aside>
+
+        </main>
+
+
+        <!-- KEYBOARD SHORTCUT INFORMATION -->
+        <footer class="footer">
+
+            <p>
+                Keyboard:
+                <span>Enter</span> = Calculate
+                |
+                <span>Backspace</span> = Delete
+                |
+                <span>Esc</span> = Clear
+            </p>
+
+        </footer>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
