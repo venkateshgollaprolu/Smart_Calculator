@@ -546,44 +546,46 @@ function toggleSign() {
 }
 
 
-/* 10. CALCULATE RESULT */
-
+/* 10. CALCULATE */
 function calculate() {
-
-    if (currentExpression === "") {
-        return;
-    }
+    if (currentExpression === "") return;
 
     try {
+        // Store the expression before calculating
+        const originalExpression = currentExpression;
 
-        const result = evaluateExpression(currentExpression);
+        // Evaluate the expression
+        const result = evaluateExpression(originalExpression);
 
+        // Update calculator state
         lastResult = result;
-
         justCalculated = true;
-       addHistoryEntry(
-    originalExpression,
-    formatResult(result)
-);
+
+        // Save successful calculation to history
+        addHistoryEntry(
+            originalExpression,
+            formatResult(result)
+        );
+
+        // Display final expression and result
+        expressionDisplay.textContent =
+            originalExpression
+                .replace(/\*/g, "×")
+                .replace(/\//g, "÷") + " =";
 
         resultDisplay.textContent = formatResult(result);
 
-        expressionDisplay.textContent =
-            currentExpression.replace(/\*/g, "×").replace(/\//g, "÷");
-
-        // History will be connected in Stage 07.
-
     } catch (error) {
-
         resultDisplay.textContent = "Error";
 
-        console.error("Calculation error:", error.message);
+        console.error(
+            "Calculation error:",
+            error.message
+        );
 
         justCalculated = false;
     }
 }
-
-
 /* 11. BUTTON CLICK HANDLING */
 
 calculatorButtons.addEventListener("click", function(event) {
