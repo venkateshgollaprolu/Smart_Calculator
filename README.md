@@ -7,7 +7,23 @@ A modern, responsive calculator web application built using HTML, CSS, and JavaS
 
 [Open Modern Smart Calculator](https://venkateshgollaprolu.github.io/Smart_Calculator/)
 
-## 📸 Project Overview
+## 📸 Project Screenshots
+
+### 🖥️ Desktop — Dark Theme
+
+![Smart Calculator Desktop Dark Theme](desktop-dark.png)
+
+### 🖥️ Desktop — Light Theme
+
+![Smart Calculator Desktop Light Theme](desktop-light.png)
+
+### 📱 Mobile — Dark Theme
+
+![Smart Calculator Mobile Dark Theme](mobile-dark.jpeg)
+
+### 📱 Mobile — Light Theme
+
+![Smart Calculator Mobile Light Theme](mobile-light.jpeg)
 
 Modern Smart Calculator provides a clean and interactive calculation experience with a responsive dashboard interface.
 
